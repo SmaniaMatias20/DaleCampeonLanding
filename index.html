@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dale Campeón · Fútbol argentino 1 vs 1</title>
+<meta name="description" content="Fútbol argentino arcade 1 vs 1 cabezón: los clubes de la Liga Profesional, sus canchas, recibimientos, clásicos, Liga, Copa Argentina y desafío diario. Para Android y Windows.">
+<meta property="og:title" content="Dale Campeón · Fútbol argentino 1 vs 1">
+<meta property="og:description" content="Tus clubes, tus canchas, tu hinchada. Liga, Copa Argentina y desafío diario.">
+<meta property="og:image" content="https://smaniamatias20.github.io/DaleCampeonLanding/img/compartir.jpg">
+<meta property="og:url" content="https://smaniamatias20.github.io/DaleCampeonLanding/">
+<meta name="theme-color" content="#0b1530">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<style>
+@font-face { font-family: "Pixel"; src: url("fonts/Silkscreen-Bold.ttf") format("truetype"); font-display: swap; }
+:root {
+	--noche: #0b1530; --noche2: #12204a; --panel: #172a5c; --borde: #2c4691;
+	--oro: #f2c418; --oro2: #ffde5c; --celeste: #74acdf; --blanco: #f4f7ff; --gris: #a9b6d6;
+	--verde: #2fa84f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+	margin: 0; background: var(--noche); color: var(--blanco);
+	font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--oro2); }
+.pixel { font-family: "Pixel", monospace; letter-spacing: .06em; text-transform: uppercase; }
+.ancho { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* franja celeste y blanca de arriba, como en el juego */
+.franja { height: 8px; background: linear-gradient(var(--celeste) 0 33%, #fff 33% 66%, var(--celeste) 66%); }
+
+header {
+	position: sticky; top: 0; z-index: 10; background: rgba(11,21,48,.92);
+	backdrop-filter: blur(6px); border-bottom: 2px solid var(--borde);
+}
+header .ancho { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+header img { height: 44px; width: auto; }
+header nav { display: flex; gap: 22px; }
+header nav a { color: var(--blanco); text-decoration: none; font-size: 13px; }
+header nav a:hover { color: var(--oro); }
+
+/* portada */
+.portada {
+	position: relative; overflow: hidden; padding: 56px 0 70px;
+	background: radial-gradient(ellipse at 50% 0%, #22408f 0%, var(--noche) 70%);
+}
+.portada::before {   /* el estadio de fondo, apagado */
+	content: ""; position: absolute; inset: 0; opacity: .18;
+	background: url("img/recibimiento.webp") center / cover; filter: blur(3px);
+}
+.portada .ancho { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: center; }
+.portada .logo { width: 100%; max-width: 360px; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+.portada h1 { font-size: 22px; line-height: 1.5; color: var(--oro); margin: 18px 0 10px; }
+.portada p { color: var(--gris); margin: 0 0 26px; max-width: 470px; }
+
+.botones { display: flex; flex-wrap: wrap; gap: 14px; }
+.boton {
+	display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px;
+	border: 3px solid #0a1022; border-radius: 6px; text-decoration: none;
+	background: linear-gradient(#2f57c4, #1c3a8f); color: #fff;
+	box-shadow: inset 0 3px 0 rgba(255,255,255,.25), inset 0 -4px 0 rgba(0,0,0,.35), 0 6px 0 #0a1022;
+	transition: transform .08s, box-shadow .08s;
+}
+.boton.oro { background: linear-gradient(var(--oro2), #e1a90c); color: #1a1405; }
+.boton:hover { transform: translateY(-2px); }
+.boton:active { transform: translateY(4px); box-shadow: inset 0 3px 0 rgba(255,255,255,.25), inset 0 -4px 0 rgba(0,0,0,.35), 0 2px 0 #0a1022; }
+.boton svg { width: 28px; height: 28px; flex: none; }
+.boton b { display: block; font-size: 15px; }
+.boton small { display: block; font-size: 12px; opacity: .8; font-family: system-ui, sans-serif; text-transform: none; letter-spacing: 0; }
+.aviso-app { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: rgba(242,196,24,.14); border: 1px solid rgba(242,196,24,.5); font-size: 14px; }
+.version { margin-top: 18px; font-size: 13px; color: var(--gris); }
+
+/* pantalla de "transmisión" */
+.tele {
+	border: 4px solid #0a1022; border-radius: 10px; overflow: hidden; background: #000;
+	box-shadow: 0 0 0 3px var(--oro), 0 24px 60px rgba(0,0,0,.6);
+	transform: rotate(-1.2deg);
+}
+
+section { padding: 70px 0; }
+section h2 { text-align: center; color: var(--oro); font-size: 24px; margin: 0 0 12px; }
+section .bajada { text-align: center; color: var(--gris); margin: 0 auto 40px; max-width: 620px; }
+.alterna { background: var(--noche2); border-top: 2px solid var(--borde); border-bottom: 2px solid var(--borde); }
+
+/* qué trae */
+.trae { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.novedades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.novedad h3 { margin: 0 0 4px; color: var(--oro); font-size: 16px; }
+.novedad .cuando { color: var(--gris); font-size: 13px; margin-bottom: 10px; }
+.novedad ul { margin: 0; padding-left: 20px; color: var(--gris); }
+.novedad li { margin: 6px 0; }
+.novedad.ultima { border-color: var(--oro); }
+.tarjeta {
+	background: var(--panel); border: 3px solid var(--borde); border-radius: 8px; padding: 22px;
+	box-shadow: inset 0 3px 0 rgba(255,255,255,.08);
+}
+.tarjeta .ic { font-size: 30px; line-height: 1; }
+.tarjeta h3 { font-size: 14px; color: var(--oro2); margin: 12px 0 8px; }
+.tarjeta p { margin: 0; color: var(--gris); font-size: 15.5px; }
+
+/* capturas */
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.galeria figure { margin: 0; }
+.galeria button {
+	all: unset; cursor: zoom-in; display: block; border: 3px solid var(--borde); border-radius: 8px; overflow: hidden;
+	transition: border-color .15s, transform .15s;
+}
+.galeria button:hover, .galeria button:focus-visible { border-color: var(--oro); transform: translateY(-3px); }
+.galeria figcaption { font-size: 13px; color: var(--gris); text-align: center; margin-top: 8px; }
+.galeria .grande { grid-column: span 2; grid-row: span 2; }
+dialog {
+	padding: 0; border: 3px solid var(--oro); border-radius: 8px; background: #000;
+	max-width: min(1152px, 96vw);
+}
+dialog::backdrop { background: rgba(3,6,16,.88); }
+dialog img { display: block; width: 100%; max-height: 88vh; object-fit: contain; }
+dialog img.cargando { visibility: hidden; }
+dialog { min-width: min(92vw, 560px); min-height: 160px; }
+dialog .espera { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gris); font-size: 15px; z-index: 0; }
+dialog img { position: relative; z-index: 1; }
+dialog form { z-index: 2; }
+dialog form { position: absolute; top: 8px; right: 8px; }
+dialog form button { font: 700 16px system-ui; background: var(--oro); color: #000; border: 0; border-radius: 4px; padding: 6px 12px; cursor: pointer; }
+
+/* instalar */
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.pasos ol { margin: 0; padding-left: 22px; color: var(--gris); }
+.pasos li { margin: 6px 0; }
+.pasos li b { color: var(--blanco); }
+.aviso {
+	margin-top: 22px; padding: 18px 22px; border-radius: 8px; border: 3px solid var(--verde);
+	background: rgba(47,168,79,.12);
+}
+.aviso b { color: #7fe39b; }
+
+/* instagram */
+.redes { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.red {
+	display: flex; align-items: center; gap: 14px; padding: 16px 24px; min-width: 300px;
+	background: var(--panel); border: 3px solid var(--borde); border-radius: 8px; color: #fff; text-decoration: none;
+}
+.red:hover { border-color: var(--oro); }
+.red svg { width: 40px; height: 40px; color: var(--oro); flex: none; }
+.red small { display: block; color: var(--oro); font-size: 11px; }
+.red b { font-size: 20px; }
+
+footer { padding: 30px 0 40px; text-align: center; color: var(--gris); font-size: 14px; border-top: 2px solid var(--borde); }
+
+@media (max-width: 860px) {
+	header nav { display: none; }
+	.portada { padding-top: 34px; }
+	.portada .ancho { grid-template-columns: 1fr; text-align: center; }
+	.portada .logo { margin: 0 auto; max-width: 320px; }
+	.portada p { margin-left: auto; margin-right: auto; }
+	.botones { justify-content: center; }
+	.tele { transform: none; max-width: 620px; margin: 0 auto; }
+	/* tablet y celular acostado: de a dos */
+	.trae, .galeria, .novedades { grid-template-columns: 1fr 1fr; }
+	.pasos { grid-template-columns: 1fr; }
+	.galeria .grande { grid-column: 1 / -1; grid-row: auto; }
+	.novedades .novedad.ultima { grid-column: 1 / -1; }
+	.red { min-width: 0; width: 100%; }
+}
+@media (max-width: 600px) {
+	/* celular parado: de a uno y los botones de descarga todos del mismo ancho */
+	.trae, .galeria, .novedades { grid-template-columns: 1fr; }
+	.botones { flex-direction: column; align-items: stretch; max-width: 340px; margin-left: auto; margin-right: auto; }
+	.botones .boton { justify-content: flex-start; }
+	section h2 { font-size: 20px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+	.portada { padding-top: 18px; }
+	.portada .logo { max-width: 220px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="franja"></div>
+<header>
+	<div class="ancho">
+		<a href="#"><img src="img/logo_chico.png" alt="Dale Campeón"></a>
+		<nav class="pixel">
+			<a href="#trae">El juego</a>
+			<a href="#capturas">Capturas</a>
+			<a href="#instalar">Instalar</a>
+			<a href="#novedades">Novedades</a>
+			<a href="#seguinos">Instagram</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+<div class="portada">
+	<div class="ancho">
+		<div>
+			<img class="logo" src="img/logo.webp" alt="Dale Campeón" width="640" height="456">
+			<h1 class="pixel">El fútbol argentino, a lo cabezón</h1>
+			<p>Partidos 1 vs 1 con los clubes de la Liga Profesional, en sus canchas y con su hinchada:
+				recibimientos, clásicos, lluvia, bengalas y tribunas que saltan. Armá tu campaña y salí campeón.</p>
+			<div class="botones pixel" id="descargar">
+				<a class="boton oro" href="descargas/DaleCampeon.apk" download>
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.22a11.5 11.5 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+					<span><b>Android 64 bits</b><small id="tam-apk">Descargar APK</small></span>
+				</a>
+				<a class="boton" href="descargas/DaleCampeon-32bits.apk" download>
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.87 3.22a11.5 11.5 0 00-9.82 0L5.22 5.92a.38.38 0 10-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+					<span><b>Android 32 bits</b><small id="tam-32">Descargar APK</small></span>
+				</a>
+				<a class="boton" id="boton-iphone" href="jugar/">
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.7c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.1 1.68 2.35 2.88 2.3 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.24-.02 2.03-1.12 2.79-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.42-.93-2.44-3.69zM14.1 5.95c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>
+					<span><b>iPhone</b><small>Jugar en el navegador</small></span>
+				</a>
+				<a class="boton" href="descargas/DaleCampeon-Windows.zip" download>
+					<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zm8.5-1.15L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.35z"/></svg>
+					<span><b>Windows</b><small id="tam-win">Descargar .zip</small></span>
+				</a>
+			</div>
+			<div class="version" id="version">&nbsp;</div>
+		</div>
+		<div class="tele"><img src="img/recibimiento.webp" alt="Recibimiento de Independiente en el clásico de Avellaneda, con banderas en el césped" width="1152" height="624"></div>
+	</div>
+</div>
+
+<section id="trae">
+	<div class="ancho">
+		<h2 class="pixel">Qué trae</h2>
+		<p class="bajada">Un arcade rápido de cabezones, pero con todo lo que tiene un partido acá.</p>
+		<div class="trae">
+			<div class="tarjeta"><div class="ic">🏟️</div><h3 class="pixel">Tus clubes, tus canchas</h3><p>Los 30 equipos de la Liga Profesional, cada uno con sus colores y su estadio: la Bombonera, el Monumental, el Cilindro y muchos más.</p></div>
+			<div class="tarjeta"><div class="ic">🔥</div><h3 class="pixel">Recibimientos</h3><p>Banderas gigantes que se despliegan en el césped, bengalas, humo de colores, papelitos y la hinchada cantando. En los clásicos, hasta cordón policial, y en el verano las dos hinchadas mano a mano en la misma tribuna.</p></div>
+			<div class="tarjeta"><div class="ic">🏆</div><h3 class="pixel">Liga, Copa y Verano</h3><p>Jugá la liga fecha por fecha, la copa por eliminación o el Torneo de Verano entre los cinco grandes en Mar del Plata. Y todos los días un desafío nuevo para mantener la racha.</p></div>
+			<div class="tarjeta"><div class="ic">🌧️</div><h3 class="pixel">Día, noche y lluvia</h3><p>Partidos de día o de noche con las luces de los celulares en el final, y lluvia que va embarrando la cancha.</p></div>
+			<div class="tarjeta"><div class="ic">⚽</div><h3 class="pixel">Tienda y colección</h3><p>Ganá monedas y desbloqueá pelotas, botines, canchas y jugadores. Los logros quedan en tu vitrina.</p></div>
+			<div class="tarjeta"><div class="ic">🌀</div><h3 class="pixel">Modo especial</h3><p>Gravedad lunar, apagones, tres pelotas, arcos gigantes y controles invertidos. Para cuando el partido normal se queda corto.</p></div>
+		</div>
+	</div>
+</section>
+
+<section id="capturas" class="alterna">
+	<div class="ancho">
+		<h2 class="pixel">Capturas</h2>
+		<p class="bajada">Así se ve, tal cual. Tocá una para agrandarla.</p>
+		<div class="galeria">
+			<figure class="grande"><button data-img="img/superclasico.webp"><img src="img/superclasico.webp" alt="Superclásico de noche en la Bombonera" loading="lazy" width="1152" height="624"></button><figcaption>Superclásico de noche en la Bombonera</figcaption></figure>
+			<figure><button data-img="img/verano.webp"><img src="img/verano_chica.webp" alt="Torneo de Verano: River y Boca con la tribuna partida en el Minella" loading="lazy" width="576" height="312"></button><figcaption>Torneo de Verano en el Minella</figcaption></figure>
+			<figure><button data-img="img/sorteo.webp"><img src="img/sorteo_chica.webp" alt="Sorteo del saque con cara o seca" loading="lazy" width="576" height="312"></button><figcaption>Cara o seca para el saque</figcaption></figure>
+			<figure><button data-img="img/repeticion.webp"><img src="img/repeticion_chica.webp" alt="Repetición de un gol en cámara lenta" loading="lazy" width="576" height="312"></button><figcaption>Repetición del gol en cámara lenta</figcaption></figure>
+			<figure><button data-img="img/equipos.webp"><img src="img/equipos_chica.webp" alt="Selección de equipo de la Liga Profesional" loading="lazy" width="576" height="312"></button><figcaption>Elegí tu club</figcaption></figure>
+			<figure><button data-img="img/tienda.webp"><img src="img/tienda_chica.webp" alt="Tienda de pelotas, botines, canchas y jugadores" loading="lazy" width="576" height="312"></button><figcaption>La tienda</figcaption></figure>
+			<figure><button data-img="img/menu.webp"><img src="img/menu_chica.webp" alt="Menú principal" loading="lazy" width="576" height="312"></button><figcaption>Menú principal</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section id="instalar">
+	<div class="ancho">
+		<h2 class="pixel">Cómo instalarlo</h2>
+		<p class="bajada">Son dos minutos. El juego no pide cuenta ni datos. En iPhone no se instala: se juega desde el navegador.</p>
+		<div class="pasos">
+			<div class="tarjeta">
+				<h3 class="pixel">📱 Android</h3>
+				<ol>
+					<li>Tocá <b>Android 64 bits</b> arriba y bajá el archivo <b>DaleCampeon.apk</b>.</li>
+					<li>Abrilo desde las descargas.</li>
+					<li>Si Android pregunta, permití <b>instalar apps de origen desconocido</b> (es una sola vez).</li>
+					<li>Tocá <b>Instalar</b> y a jugar.</li>
+					<li>Si dice que <b>la app no es compatible</b> o no se instala, tu celular es de 32 bits: bajá la versión <a href="descargas/DaleCampeon-32bits.apk" download>Android 32 bits</a>.</li>
+				</ol>
+			</div>
+			<div class="tarjeta" id="instalar-iphone">
+				<h3 class="pixel">🍎 iPhone</h3>
+				<ol>
+					<li>Abrí esta página en <b>Safari</b> y tocá <b>iPhone</b> arriba. El juego se abre en el navegador, sin instalar nada (la primera vez tarda un poco en cargar).</li>
+					<li>Tocá <b>Compartir</b> (el cuadrado con la flecha) → <b>Agregar a inicio</b>.</li>
+					<li>Abrilo siempre desde ese ícono: se juega a pantalla completa y <b>tu progreso queda guardado</b>. Si jugás solo desde Safari sin agregarlo, Safari puede borrar el progreso si pasan días sin abrirlo.</li>
+					<li>Poné el celular <b>acostado</b> y a jugar. Si no se escucha, tocá la pantalla una vez y subí el volumen con los botones del costado.</li>
+				</ol>
+			</div>
+			<div class="tarjeta">
+				<h3 class="pixel">💻 Windows</h3>
+				<ol>
+					<li>Tocá <b>Windows</b> arriba y bajá el <b>.zip</b>.</li>
+					<li>Descomprimilo y abrí <b>DaleCampeon.exe</b>.</li>
+					<li>Si aparece "Windows protegió su PC", tocá <b>Más información → Ejecutar de todas formas</b>.</li>
+					<li>Se juega con teclado o joystick.</li>
+				</ol>
+			</div>
+		</div>
+		<div class="aviso">
+			<b>¿Salió una versión nueva?</b> Bajala e instalala encima de la que tenés: <b>no desinstales</b>.
+			Así se conservan tus monedas, tus torneos y tus logros. En Windows podés reemplazar el .exe sin miedo:
+			tu partida se guarda aparte.
+		</div>
+	</div>
+</section>
+
+<section id="novedades" class="alterna">
+	<div class="ancho">
+		<h2 class="pixel">Novedades</h2>
+		<p class="bajada">Lo que cambió en las últimas actualizaciones. Bajá la nueva e instalala encima: no perdés el progreso.</p>
+		<div class="novedades" id="lista-novedades"></div>
+	</div>
+</section>
+
+<section id="seguinos">
+	<div class="ancho">
+		<h2 class="pixel">Seguinos</h2>
+		<p class="bajada">Novedades, equipos nuevos y adelantos de lo que viene.</p>
+		<div class="redes">
+			<a class="red" href="https://www.instagram.com/dalecampeon.ar/" target="_blank" rel="noopener">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+				<span><small class="pixel">El juego</small><b>@dalecampeon.ar</b></span>
+			</a>
+			<a class="red" href="https://www.instagram.com/mes.virtual/" target="_blank" rel="noopener">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+				<span><small class="pixel">Creado por</small><b>@mes.virtual</b></span>
+			</a>
+		</div>
+	</div>
+</section>
+</main>
+
+<footer>
+	<div class="ancho">
+		Dale Campeón · Hecho en Argentina por <a href="https://www.instagram.com/mes.virtual/" target="_blank" rel="noopener">Matías E. Smania</a><br>
+		Juego de fans, sin relación oficial con la AFA ni con los clubes.<br>
+		El juego cuenta de forma anónima cuántas veces se abre y se juega (sin nombre, ubicación ni contactos). Se apaga en Opciones.
+	</div>
+</footer>
+
+<dialog id="visor">
+	<form method="dialog"><button aria-label="Cerrar">✕</button></form>
+	<div class="espera">Cargando…</div>
+	<img alt="" class="cargando">
+</dialog>
+
+<script>
+// Visor de capturas
+const visor = document.getElementById("visor");
+document.querySelectorAll(".galeria button").forEach(b => b.addEventListener("click", () => {
+	// Se arma una imagen nueva cada vez: si se reusaba la misma, hasta que bajaba la nueva se veía
+	// la captura anterior (y en conexiones lentas parecía que abría la que no era)
+	const vieja = visor.querySelector("img");
+	const img = new Image();
+	img.alt = b.querySelector("img").alt;
+	img.className = "cargando";
+	img.onload = () => img.classList.remove("cargando");
+	img.src = b.dataset.img;
+	vieja.replaceWith(img);
+	visor.showModal();
+}));
+visor.addEventListener("click", e => { if (e.target === visor || e.target.tagName === "IMG") visor.close(); });
+visor.addEventListener("close", () => { const i = visor.querySelector("img"); i.removeAttribute("src"); i.className = "cargando"; });
+
+// En iPhone o iPad, el botón que sirve es el de jugar en el navegador: va primero y en dorado.
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+	const ip = document.getElementById("boton-iphone"), caja = ip.parentElement;
+	caja.querySelectorAll(".boton").forEach(b => b.classList.remove("oro"));
+	ip.classList.add("oro"); caja.prepend(ip);
+}
+
+// Navegadores de Instagram, Facebook, TikTok...: en iPhone no dejan girar la pantalla y el juego
+// web queda trabado en "Girá el dispositivo". El botón de iPhone abre en Safari (x-safari-https,
+// iOS 17+) y se avisa cómo hacerlo a mano.
+if (/Instagram|FBAN|FBAV|FB_IAB|Messenger|TikTok|musical_ly|Line[/]|Snapchat|Twitter/i.test(navigator.userAgent)) {
+	const ip = document.getElementById("boton-iphone");
+	if (/iPhone|iPad|iPod/.test(navigator.userAgent)) ip.href = "x-safari-" + new URL("jugar/", location.href).href;
+	const av = document.createElement("div");
+	av.className = "aviso-app";
+	av.innerHTML = "Estás en el navegador de una app. Para jugar en iPhone tocá <b>···</b> arriba a la derecha → <b>Abrir en el navegador externo</b> (Safari).";
+	document.getElementById("descargar").after(av);
+}
+
+// Novedades: las últimas 3 versiones de novedades.json (se agrega una entrada en cada versión)
+fetch("novedades.json", {cache: "no-cache"}).then(r => r.json()).then(lista => {
+	const caja = document.getElementById("lista-novedades");
+	lista.slice(0, 3).forEach((n, i) => {
+		const d = document.createElement("div");
+		d.className = "tarjeta novedad" + (i === 0 ? " ultima" : "");
+		const h = document.createElement("h3"); h.className = "pixel";
+		h.textContent = "Versión " + n.version + (i === 0 ? " · la última" : "");
+		const c = document.createElement("div"); c.className = "cuando"; c.textContent = n.fecha;
+		const ul = document.createElement("ul");
+		n.cambios.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+		d.append(h, c, ul); caja.appendChild(d);
+	});
+}).catch(() => document.getElementById("novedades").remove());
+
+// Versión y peso de las descargas (los escribe el script que publica: descargas/version.json)
+fetch("descargas/version.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(v => {
+	if (!v) return;
+	document.getElementById("version").textContent = `Versión ${v.version} · actualizada el ${v.fecha}`;
+	if (v.apk_mb) document.getElementById("tam-apk").textContent = `Descargar APK · ${v.apk_mb} MB`;
+	if (v.apk_32bits_mb) document.getElementById("tam-32").textContent = `Descargar APK · ${v.apk_32bits_mb} MB`;
+	if (v.windows_mb) document.getElementById("tam-win").textContent = `Descargar .zip · ${v.windows_mb} MB`;
+}).catch(() => {});
+
+// Cuenta las descargas (qué archivo y nada más; ver servidor/metricas.py). Tocar dos veces en la misma visita suma una.
+const CUENTA = "https://online.mesvirtual.com/m";
+const ARCHIVOS = { "DaleCampeon.apk": "android64", "DaleCampeon-32bits.apk": "android32", "DaleCampeon-Windows.zip": "windows" };
+const contadas = new Set();
+document.querySelectorAll("a[download]").forEach(a => a.addEventListener("click", () => {
+	const archivo = ARCHIVOS[a.getAttribute("href").split("/").pop()];
+	if (!archivo || contadas.has(archivo) || location.protocol !== "https:") return;
+	contadas.add(archivo);
+	try { navigator.sendBeacon(CUENTA, JSON.stringify({ descarga: archivo })); } catch (e) {}
+}));
+// Cuenta la visita: una por sesión del navegador (recargar no suma) y nada más que eso.
+try {
+	if (location.protocol === "https:" && !sessionStorage.getItem("dc_visita")) {
+		sessionStorage.setItem("dc_visita", "1");
+		navigator.sendBeacon(CUENTA, JSON.stringify({ visita: 1 }));
+	}
+} catch (e) {}
+</script>
+</body>
+</html>

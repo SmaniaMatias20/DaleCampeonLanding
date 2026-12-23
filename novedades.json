@@ -1,0 +1,73 @@
+[
+	{"version": "0.1.33", "fecha": "23/12/2026", "cambios": [
+		"¡Llegó el B Nacional! 36 equipos en 2 zonas con final y trofeo propio, y la Copa ahora es de 32.",
+		"Modo Especial: llegan el VAR (ojo, anula muchos goles) y el riego automático, con la cancha mojada y los botines que patinan.",
+		"Al salir campeón llega la combi con el presidente y te entrega la copa. Trofeos nuevos para la Liga, el B Nacional y el Verano.",
+		"JUGAR ONLINE: para seguir jugando con amigos, los dos tienen que actualizar a esta versión. Ya se puede jugar con los equipos del B Nacional.",
+		"19 logros nuevos (ya son 49), cancha Potrero en la tienda y cantos nuevos de la hinchada.",
+		"Física: los choques entre los dos jugadores y la pelota ya no la hacen saltar, y la pelota no queda trabada en el pie.",
+		"Cuando haya una versión nueva, el juego te ofrece actualizar con un botón."
+	]},
+	{"version": "0.1.32", "fecha": "22/12/2026", "cambios": [
+		"¡Llegó JUGAR ONLINE! Creá una sala, pasale el código de 4 letras a un amigo y jueguen un partido, cada uno en su celular o su compu. Android, Windows y navegador (iPhone) juegan entre sí.",
+		"Si se te corta internet en pleno partido online, tenés 10 segundos para volver y seguir. Y al terminar, revancha.",
+		"El resto del juego sigue andando sin internet, como siempre.",
+		"iPhone y navegador: arreglado un problema de memoria con la música que podía colgar el juego.",
+		"El juego te avisa cuando hay una versión nueva para descargar.",
+		"Contamos de forma anónima cuánto se juega (sin nombre, ubicación ni contactos). Se apaga en Opciones."
+	]},
+	{"version": "0.1.31", "fecha": "21/12/2026", "cambios": [
+		"¡Llegó la Navidad! Papá Noel y El Gruñón ya están en la tienda: los jugadores más caros, con la camiseta de tu equipo.",
+		"Todos los clubes de la Liga Profesional tienen su propia tribuna, y 10 hinchadas más cantan sus temas.",
+		"Arcos de colores en la tienda (en Canchas → Arcos) y 4 pelotas nuevas. Sacamos dos pelotas repetidas: si tenías una, te quedó la otra o te devolvimos las monedas.",
+		"Los menús tienen música y sonidos, cada uno con su volumen en Opciones.",
+		"Vitrina: ahora podés filtrar por copa ganada.",
+		"Armá la Copa: + DIVISIÓN elige primero a los equipos con más estrellas.",
+		"En la pausa la hinchada se calla, y en el celular ya no aparece la opción de 2 jugadores."
+	]},
+	{"version": "0.1.30", "fecha": "20/12/2026", "cambios": [
+		"Nueva economía: la tienda tiene cosas comunes, raras y legendarias, y completar la colección ahora es un desafío de verdad. Lo que ya compraste es tuyo.",
+		"Salir campeón paga premio (Liga 600, Copa 400, Verano 300) y el desafío del día da monedas, con extra por racha.",
+		"Victorias: pagan más en difícil y crack. La pelota y los botines dorados ahora se ganan con logros.",
+		"7 botines nuevos: verdes, amarillos, bordó, turquesa, grises, marrones y plateados."
+	]},
+	{"version": "0.1.29", "fecha": "20/12/2026", "cambios": [
+		"Celular: elegí el tamaño de los botones (chicos, normales, grandes o muy grandes) en Opciones o en la pausa del partido, y lo ves al instante.",
+		"Opciones nuevas en el celular: tipo de controles (flechas o deslizar) y vibración sí o no."
+	]},
+	{"version": "0.1.28", "fecha": "20/12/2026", "cambios": [
+		"Arreglado: la pelota a veces quedaba rebotando arriba de las cabezas cuando los dos jugadores se empujaban."
+	]},
+	{"version": "0.1.27", "fecha": "20/12/2026", "cambios": [
+		"Celular: ya no hace falta embocarle al botón. Cualquier toque abajo a la izquierda mueve y abajo a la derecha va al botón más cercano.",
+		"Podés deslizar el dedo de un botón a otro sin levantarlo (de ◀ a ▶, de patear a saltar).",
+		"Los botones vibran un poquito al tocarlos (en Android)."
+	]},
+	{"version": "0.1.26", "fecha": "20/12/2026", "cambios": [
+		"Nueva previa del partido: las opciones en dos columnas, con filas más altas y fáciles de tocar, y ¡A JUGAR! bien grande abajo.",
+		"Botones táctiles nuevos: más grandes, con el estilo del juego, íconos claros y la carga del poder alrededor.",
+		"El analógico (modo Deslizar) también es más grande y se entiende cómo usarlo."
+	]},
+	{"version": "0.1.25", "fecha": "20/12/2026", "cambios": [
+		"Con lluvia y nieve el juego anda mucho más fluido, sobre todo en celulares.",
+		"La cancha embarrada se ve igual pero pesa la mitad."
+	]},
+	{"version": "0.1.24", "fecha": "20/12/2026", "cambios": [
+		"El jugador se elige con un solo toque (antes había que tocarlo dos veces y parecía trabado).",
+		"Arreglado: en algunos celulares no se podía llegar a elegir el rival."
+	]},
+	{"version": "0.1.23", "fecha": "20/12/2026", "cambios": [
+		"En el modo Normal el viento es más suave: se nota, pero ya no decide los partidos.",
+		"En el modo Especial sigue igual de bravo."
+	]},
+	{"version": "0.1.22", "fecha": "20/12/2026", "cambios": [
+		"iPhone: si abrís el juego desde Instagram o Facebook, te ayuda a abrirlo en Safari para poder girar la pantalla."
+	]},
+	{"version": "0.1.21", "fecha": "20/12/2026", "cambios": [
+		"iPhone: el juego se escucha aunque el celular esté en silencio y al volumen de los videos."
+	]},
+	{"version": "0.1.20", "fecha": "20/12/2026", "cambios": [
+		"Nuevo: se puede jugar en iPhone desde el navegador.",
+		"Botones táctiles más visibles."
+	]}
+]
